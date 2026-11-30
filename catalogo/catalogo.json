@@ -1,0 +1,52 @@
+{
+  "referencias": [
+    {
+      "ref": "REF-001",
+      "mascara": "REF-001.png",
+      "largo": 284.0508331298828,
+      "ancho": 134.86064910888672,
+      "area": 35932.3,
+      "vistas": 6
+    },
+    {
+      "ref": "REF-002",
+      "mascara": "REF-002.png",
+      "largo": 43.1066234588623,
+      "ancho": 19.097267150878906,
+      "area": 704.3,
+      "vistas": 6
+    },
+    {
+      "ref": "REF-003",
+      "mascara": "REF-003.png",
+      "largo": 233.1626220703125,
+      "ancho": 140.16549072265624,
+      "area": 29672.15,
+      "vistas": 3
+    },
+    {
+      "ref": "REF-004",
+      "mascara": "REF-004.png",
+      "largo": 156.01824340820312,
+      "ancho": 90.78764343261719,
+      "area": 13712.7,
+      "vistas": 3
+    },
+    {
+      "ref": "REF-005",
+      "mascara": "REF-005.png",
+      "largo": 325.9682891845703,
+      "ancho": 22.749264526367188,
+      "area": 6916.8,
+      "vistas": 3
+    },
+    {
+      "ref": "REF-006",
+      "mascara": "REF-006.png",
+      "largo": 358.3604797363281,
+      "ancho": 77.24610061645508,
+      "area": 22520.5,
+      "vistas": 3
+    }
+  ]
+}

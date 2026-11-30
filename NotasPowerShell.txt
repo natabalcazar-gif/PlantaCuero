@@ -1,0 +1,5 @@
+#Activar environment 
+.\.venv\Scripts\Activate.ps1
+
+#Correr un programa
+python .\reconocer_tiemporeal.py

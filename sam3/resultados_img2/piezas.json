@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "score": 0.8984375,
+    "box": [
+      163,
+      539,
+      264,
+      1477
+    ],
+    "area": 59738.0,
+    "perimetro": 2022.1076455116272,
+    "aspect_ratio": 0.10660980810234541,
+    "pieza": "pieza_01.png",
+    "mascara": "mascara_01.png"
+  },
+  {
+    "id": 2,
+    "score": 0.9296875,
+    "box": [
+      756,
+      863,
+      1626,
+      1541
+    ],
+    "area": 546004.0,
+    "perimetro": 2953.269114971161,
+    "aspect_ratio": 1.2912332838038634,
+    "pieza": "pieza_02.png",
+    "mascara": "mascara_02.png"
+  },
+  {
+    "id": 3,
+    "score": 0.90625,
+    "box": [
+      58,
+      1600,
+      545,
+      1879
+    ],
+    "area": 128122.5,
+    "perimetro": 1500.267025589943,
+    "aspect_ratio": 1.7419354838709677,
+    "pieza": "pieza_03.png",
+    "mascara": "mascara_03.png"
+  },
+  {
+    "id": 4,
+    "score": 0.91796875,
+    "box": [
+      387,
+      717,
+      657,
+      1492
+    ],
+    "area": 199837.0,
+    "perimetro": 2072.994947552681,
+    "aspect_ratio": 0.3470967741935484,
+    "pieza": "pieza_04.png",
+    "mascara": "mascara_04.png"
+  },
+  {
+    "id": 5,
+    "score": 0.90234375,
+    "box": [
+      691,
+      321,
+      1615,
+      405
+    ],
+    "area": 55236.5,
+    "perimetro": 1978.693431854248,
+    "aspect_ratio": 10.964285714285714,
+    "pieza": "pieza_05.png",
+    "mascara": "mascara_05.png"
+  },
+  {
+    "id": 6,
+    "score": 0.91796875,
+    "box": [
+      698,
+      518,
+      1717,
+      729
+    ],
+    "area": 175734.5,
+    "perimetro": 2403.00208735466,
+    "aspect_ratio": 4.852380952380952,
+    "pieza": "pieza_06.png",
+    "mascara": "mascara_06.png"
+  },
+  {
+    "id": 7,
+    "score": 0.9140625,
+    "box": [
+      629,
+      1688,
+      1695,
+      1926
+    ],
+    "area": 202369.5,
+    "perimetro": 2546.1736611127853,
+    "aspect_ratio": 4.489451476793249,
+    "pieza": "pieza_07.png",
+    "mascara": "mascara_07.png"
+  }
+]

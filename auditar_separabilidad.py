@@ -47,10 +47,34 @@ import numpy as np
 # CONFIGURACION
 # ============================================================
 
+#FUENTES = [
+    #{"nombre": "V1", "dir": "resultados_video", "zoom": 3, "escala": 1.000},
+    #{"nombre": "V2", "dir": "resultados_video2", "zoom": 3, "escala": 0.750},
+#]
+
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 FUENTES = [
-    {"nombre": "V1", "dir": "resultados_video", "zoom": 3, "escala": 1.000},
-    {"nombre": "V2", "dir": "resultados_video2", "zoom": 3, "escala": 0.750},
+    {
+        "nombre": "V1",
+        "dir": os.path.join(BASE_DIR, "sam3", "resultados_video"),
+        "zoom": 3,
+        "escala": 1.000,
+    },
+    {
+        "nombre": "V2",
+        "dir": os.path.join(BASE_DIR, "sam3", "resultados_video2"),
+        "zoom": 3,
+        "escala": 0.750,
+    },
 ]
+
+
+
+
+
+
 
 SALIDA = "auditoria_separabilidad"
 

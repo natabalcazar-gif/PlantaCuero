@@ -1,0 +1,36 @@
+{
+    "referencias": [
+        {
+            "ref": "REF-1038824",
+            "mascara": "Pieza-001.png",
+            "largo": 368.0347534179688,
+            "ancho": 156.25299072265625,
+            "area": 53381.1,
+            "vistas": 1
+        },
+        {
+            "ref": "REF-1038824",
+            "mascara": "Pieza-002.png",
+            "largo": 161.20538635253905,
+            "ancho": 104.75580444335938,
+            "area": 15990.5,
+            "vistas": 1
+        },
+        {
+            "ref": "REF-1038824",
+            "mascara": "Pieza-003.png",
+            "largo": 395.0,
+            "ancho": 255.5,
+            "area": 88924.875,
+            "vistas": 1
+        },
+        {
+            "ref": "REF-1038824",
+            "mascara": "Pieza-004.png",
+            "largo": 524.8595581054688,
+            "ancho": 108.11575012207031,
+            "area": 46668.9,
+            "vistas": 1
+        }
+    ]
+}

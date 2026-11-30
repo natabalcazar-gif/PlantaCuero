@@ -45,19 +45,34 @@ from auditar_separabilidad import forma_canonica, iou_fisico
 # RODEO: la NMS de mascaras de SAM3 usa un kernel Triton que no compila en esta
 # maquina (falta Python.h, del paquete python3.12-dev). El modulo trae una
 # implementacion CPU equivalente. Definitivo: sudo apt install python3.12-dev
-import sam3.perflib.nms as _nms
 
-_nms.generic_nms = _nms.generic_nms_cpu
+
+#------------------------------
+## LINUX
+#import sam3.perflib.nms as _nms
+
+#_nms.generic_nms = _nms.generic_nms_cpu
+#------------------------------
+
+
 
 
 # ============================================================
 # CONFIGURACION
 # ============================================================
 
-VIDEO_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/videos/pruebavideo3.mp4"
-CHECKPOINT_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3.pt"
-OUTPUT_DIR = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3/resultados_referencias"
-CATALOGO_DIR = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3/catalogo"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+VIDEO_PATH = os.path.join(BASE_DIR, "videos", "pruebavideo3.mp4")
+CHECKPOINT_PATH = os.path.join(BASE_DIR, "sam3.pt")
+OUTPUT_DIR = os.path.join(BASE_DIR, "resultados_referencias")
+CATALOGO_DIR = os.path.join(BASE_DIR, "catalogo")
+
+#Rutas viejas 
+#VIDEO_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/videos/pruebavideo3.mp4"
+#CHECKPOINT_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3.pt"
+#OUTPUT_DIR = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3/resultados_referencias"
+#CATALOGO_DIR = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3/catalogo"
 
 # Medido sobre los cuadros 1196, 2392 y 2960 de este video: con este prompt
 # las piezas reales quedan entre 0.71 y 0.85 y el ruido cae a 0.27. Es la
@@ -295,7 +310,7 @@ def main():
     for a, b, n in ventanas:
         print(f"   {a:5d}-{b:<5d} ({n} cuadros, {n/meta['fps']:.1f} s)")
 
-    ini, fin, _ = ventanas[-1]
+    ini, fin, _ = ventanas[-1] #Usamos solo el ultimo tramo
     muestras = np.linspace(ini, fin, args.muestras).astype(int)
     print(f"\nSe usa el ultimo tramo: {ini}-{fin}, {len(muestras)} cuadros muestreados")
 

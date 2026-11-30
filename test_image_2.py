@@ -15,8 +15,10 @@ from sam3.visualization_utils import plot_results
 # CONFIGURACIÓN
 # ============================================================
 
-IMAGE_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/retazoscueros2.jpg"
-CHECKPOINT_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3.pt"
+#IMAGE_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/retazoscueros2.jpg"
+IMAGE_PATH = "C:/PlantaCuero/PlantaCuero/images/retazoscueros2.jpg"
+#CHECKPOINT_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3.pt"
+CHECKPOINT_PATH = "C:/PlantaCuero/PlantaCuero/sam3.pt"
 
 # ============================================================
 # INFORMACIÓN DEL SISTEMA
@@ -135,7 +137,9 @@ from PIL import ImageDraw
 # Crear carpeta de resultados.
 # Se borra entera en cada corrida: así nunca quedan piezas de
 # ejecuciones anteriores mezcladas con las de la corrida actual.
-output_dir = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3/resultados_img2"
+
+#output_dir = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3/resultados_img2"
+output_dir = r"C:\PlantaCuero\PlantaCuero\sam3\resultados_img2"
 
 if os.path.exists(output_dir):
     shutil.rmtree(output_dir)

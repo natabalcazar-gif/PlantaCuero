@@ -1,0 +1,36 @@
+{
+  "referencias": [
+    {
+      "ref": "REF-007",
+      "mascara": "REF-007.png",
+      "largo": 350.1244201660156,
+      "ancho": 284.6064758300781,
+      "area": 51962.0,
+      "vistas": 1
+    },
+    {
+      "ref": "REF-008",
+      "mascara": "REF-008.png",
+      "largo": 59.0,
+      "ancho": 32.5,
+      "area": 1232.25,
+      "vistas": 1
+    },
+    {
+      "ref": "REF-009",
+      "mascara": "REF-009.png",
+      "largo": 164.5,
+      "ancho": 113.0,
+      "area": 15751.75,
+      "vistas": 1
+    },
+    {
+      "ref": "REF-010",
+      "mascara": "REF-010.png",
+      "largo": 143.0,
+      "ancho": 42.0,
+      "area": 3761.25,
+      "vistas": 1
+    }
+  ]
+}

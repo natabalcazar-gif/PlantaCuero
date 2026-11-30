@@ -50,18 +50,32 @@ from sam3.model.sam3_image_processor import Sam3Processor
 # equivalente, asi que la forzamos. Solo corre sobre unas pocas decenas de
 # detecciones, el sobrecosto es despreciable.
 # Solucion definitiva: sudo apt install python3.12-dev
-import sam3.perflib.nms as _nms
 
-_nms.generic_nms = _nms.generic_nms_cpu
+
+
+#------------------------------
+## LINUX
+##import sam3.perflib.nms as _nms
+
+##_nms.generic_nms = _nms.generic_nms_cpu
+#------------------------------
+
+
+
 
 
 # ============================================================
 # CONFIGURACION
 # ============================================================
 
-VIDEO_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/videos/pruebavideo2.mp4"
-CHECKPOINT_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3.pt"
-OUTPUT_DIR = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3/resultados_video2"
+#VIDEO_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/videos/pruebavideo2.mp4"
+VIDEO_PATH = "C:/PlantaCuero/PlantaCuero/videos/pruebavideo2.mp4"
+
+#CHECKPOINT_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3.pt"
+CHECKPOINT_PATH = "C:/PlantaCuero/PlantaCuero/sam3.pt"
+
+#OUTPUT_DIR = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3/resultados_video2"
+OUTPUT_DIR = "C:/PlantaCuero/PlantaCuero/sam3/resultados_video2"
 
 # El prompt es el parametro mas sensible y NO se traslada de un video a otro.
 # Medido sobre los cuadros 560, 620, 800 y 985 de este video:
@@ -395,7 +409,15 @@ def main():
 
     print("\nCargando modelo de imagen...")
 
-    modelo = build_sam3_image_model(checkpoint_path=CHECKPOINT_PATH)
+    #modelo = build_sam3_image_model(checkpoint_path=CHECKPOINT_PATH)
+
+    #usa el checkpoint local sam3.pt, en vez de intentar recurrir a Hugging Face.
+    modelo = build_sam3_image_model(
+    checkpoint_path=CHECKPOINT_PATH,
+    load_from_HF=False
+    )
+
+
     proc = Sam3Processor(modelo, confidence_threshold=args.umbral)
 
     z = args.zoom

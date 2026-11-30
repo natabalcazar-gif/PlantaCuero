@@ -39,18 +39,33 @@ from sam3.model.sam3_image_processor import Sam3Processor
 # equivalente, asi que la forzamos. Solo corre sobre unas pocas decenas de
 # detecciones, el sobrecosto es despreciable.
 # Solucion definitiva: sudo apt install python3.12-dev
-import sam3.perflib.nms as _nms
 
-_nms.generic_nms = _nms.generic_nms_cpu
+
+
+
+#------------------------------
+## LINUX
+#import sam3.perflib.nms as _nms
+
+#_nms.generic_nms = _nms.generic_nms_cpu
+#------------------------------
+
+
+
 
 
 # ============================================================
 # CONFIGURACION
 # ============================================================
 
-VIDEO_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/videos/pruebavideo1.mp4"
-CHECKPOINT_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3.pt"
-OUTPUT_DIR = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3/resultados_video"
+#VIDEO_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/videos/pruebavideo1.mp4"
+VIDEO_PATH = "C:/PlantaCuero/PlantaCuero/videos/pruebavideo1.mp4"
+
+#CHECKPOINT_PATH = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3.pt"
+CHECKPOINT_PATH = "C:/PlantaCuero/PlantaCuero/sam3.pt"
+
+#OUTPUT_DIR = "/home/centralviaterrestre/Natalia/PlantaCuero/sam3/resultados_video"
+OUTPUT_DIR = "C:/PlantaCuero/PlantaCuero/sam3/resultados_video"
 
 # El prompt importa muchisimo en este video. "leather pieces" casi no dispara
 # porque la pieza se ve como una franja oscura sobre la banda, no como un
@@ -336,6 +351,13 @@ def asociar(activos, detecciones, frame):
 
 def main():
 
+    ##########
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA no está disponible. Revisa PyTorch y los drivers.")
+
+    print(f"GPU: {torch.cuda.get_device_name(0)}")
+    #########
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", default=VIDEO_PATH)
     ap.add_argument("--prompt", default=PROMPT)
@@ -365,7 +387,12 @@ def main():
 
     print("\nCargando modelo de imagen...")
 
-    modelo = build_sam3_image_model(checkpoint_path=CHECKPOINT_PATH)
+    #modelo = build_sam3_image_model(checkpoint_path=CHECKPOINT_PATH)
+    modelo = build_sam3_image_model(
+    checkpoint_path=CHECKPOINT_PATH,
+    load_from_HF=False
+    )
+    
     proc = Sam3Processor(modelo, confidence_threshold=args.umbral)
 
     z = args.zoom
