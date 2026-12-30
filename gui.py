@@ -3,9 +3,16 @@ import sys
 import subprocess
 import tkinter as tk
 from tkinter import messagebox
-import threading
+import threading #Para crear hilos
 import cv2
 from PIL import Image, ImageTk
+
+from logger_config import logger
+
+# Creamos hilos para ejecutar independientemente los codigos, asi la interfaz grafica se corre independientemente de los codigos de 
+#identificacion y conteo y asi el procesamiento continua mientras Tkinter sigue atendiendo a la interfaz; de no ser asi, si el analisis es muy pesado, 
+#la interfaz podria quedarse congelada mientras termina el analisis.
+
 
 # Carpeta donde está este archivo (los otros .py deben estar en la misma carpeta)
 CARPETA = os.path.dirname(os.path.abspath(__file__))
@@ -129,6 +136,11 @@ class Menu:
 
         # No permitir identificación mientras corre el conteo
         if self.hilo_conteo is not None and self.hilo_conteo.is_alive():
+
+            logger.warning(
+                "Intento de iniciar Identificación mientras Conteo estaba en ejecución."
+            )
+            
             messagebox.showwarning(
                 "Conteo en ejecución",
                 "Espere a que finalice el conteo antes de iniciar la identificación."
@@ -140,6 +152,7 @@ class Menu:
             widget.destroy()
 
         # Estado de identificación
+        # Se usa un evento para solicitar que el proceso se detenga cuando se presione el boton de finalizar 
         self.detener_id = threading.Event()
 
         # Título
@@ -295,6 +308,7 @@ class Menu:
         # Importar el módulo sin ejecutar su main()
         import Identificacion
 
+        #Crea un nuevo hilo 
         self.hilo_id = threading.Thread(
             target=Identificacion.main,
             args=(
@@ -312,6 +326,11 @@ class Menu:
 
         # No permitir conteo mientras corre la identificación
         if self.hilo_id is not None and self.hilo_id.is_alive():
+
+            logger.warning(
+                "Intento de iniciar Conteo mientras Identificación estaba en ejecución."
+            )
+            
             messagebox.showwarning(
                 "Identificación en ejecución",
                 "Espere a que finalice la identificación antes de iniciar el conteo."
@@ -321,6 +340,11 @@ class Menu:
 
         # Evitar iniciar dos conteos simultáneamente
         if self.hilo_conteo is not None and self.hilo_conteo.is_alive():
+
+            logger.warning(
+                "Intento de iniciar Conteo cuando ya había otro proceso de Conteo en ejecución."
+            )
+            
             messagebox.showinfo(
                 "Conteo en ejecución",
                 "El conteo ya está en ejecución."

@@ -25,6 +25,8 @@ import cv2
 import numpy as np
 import torch
 
+from logger_config import logger
+
 from sam3 import build_sam3_image_model
 from sam3.model.sam3_image_processor import Sam3Processor
 
@@ -344,6 +346,7 @@ def procesar_escena(proc, cap, ancho, alto, catalogo_original, catalogo_referenc
 
         if creada:
             nuevas_creadas.append(ref)
+    
 
         for i in miembros:
             objetos[i]["ref"] = ref
@@ -500,6 +503,8 @@ def poner_estado(frame, texto, color=(255, 255, 255)):
 
 def main(identificador, mostrar_frame, detener_evento, mostrar_resultado=None):
 
+    logger.info("Inicio del módulo de Identificación.") #Registra que el usuario inicio el modulo
+
     print("=" * 60)
     print("IDENTIFICACION EN TIEMPO REAL - PLANTACUERO")
     print("=" * 60)
@@ -516,9 +521,12 @@ def main(identificador, mostrar_frame, detener_evento, mostrar_resultado=None):
         identificador = identificador[4:]
 
     if not identificador or not re.fullmatch(r"[A-Z0-9_-]+", identificador):
+        logger.warning("Identificador de referencia no válido.")
         raise ValueError("Identificador no válido.")
 
     REF_ACTUAL = f"REF-{identificador}"
+    logger.info(f"Referencia seleccionada: {REF_ACTUAL}")
+
 
     # Crear carpeta global de bolsos si no existe
     os.makedirs(BOLSOS_DIR, exist_ok=True)
@@ -535,11 +543,22 @@ def main(identificador, mostrar_frame, detener_evento, mostrar_resultado=None):
     # --------------------------------------------------------
 
     print("\nCargando catálogo original...")
+    logger.info("Cargando catálogo original.")
+
     catalogo_original = cargar_catalogo(CATALOGO_DIR)
+
     print(f"Referencias originales: {len(catalogo_original)}")
+    logger.info(
+    f"Catálogo original cargado. Total de referencias: {len(catalogo_original)}"
+    )
 
     #print(f"\nCargando muestras existentes de {REF_ACTUAL}...")
     catalogo_referencia = cargar_catalogo(CATALOGO_REFERENCIA_DIR)
+    logger.info(
+    f"Catálogo de muestras de {REF_ACTUAL} cargado. "
+    f"Total de muestras: {len(catalogo_referencia)}"
+    )
+
     #print(f"Muestras existentes: {len(catalogo_referencia)}")
     
     print(f"\nMuestras existentes cargadas de {REF_ACTUAL}: {len(catalogo_referencia)}")
@@ -554,6 +573,7 @@ def main(identificador, mostrar_frame, detener_evento, mostrar_resultado=None):
     # --------------------------------------------------------
 
     print("\nCargando modelo SAM3...")
+    logger.info("Iniciando carga del modelo SAM3.")
 
     modelo = build_sam3_image_model(
         checkpoint_path=CHECKPOINT_PATH,
@@ -566,6 +586,7 @@ def main(identificador, mostrar_frame, detener_evento, mostrar_resultado=None):
     )
 
     print("Modelo cargado correctamente.")
+    logger.info("Modelo SAM3 cargado correctamente.")
 
     # --------------------------------------------------------
     # Abrir cámara
@@ -577,12 +598,16 @@ def main(identificador, mostrar_frame, detener_evento, mostrar_resultado=None):
     cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
     if not cap.isOpened():
+        logger.error(f"No se pudo abrir la cámara. Índice: {CAMARA}")
         raise RuntimeError("No se pudo abrir la cámara.")
 
     ancho = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     alto = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 
     print(f"Resolución de cámara: {ancho}x{alto}")
+    logger.info(
+    f"Cámara abierta correctamente. Resolución: {ancho}x{alto}"
+    )
     #print("\nEsperando que la escena quede quieta para capturar...")
     #print("Presiona Q para salir.")
 
@@ -602,6 +627,9 @@ def main(identificador, mostrar_frame, detener_evento, mostrar_resultado=None):
     
     #Esta lista almacenará los resultados de todas las escenas.
     resumen_final = []
+
+
+    finalizado_correctamente = False
 
     try:
 
@@ -633,11 +661,12 @@ def main(identificador, mostrar_frame, detener_evento, mostrar_resultado=None):
                     )
 
                     escenas_procesadas += 1
+                    
+
 
                     for resultado in resumen_escena:
                         resultado["escena"] = escenas_procesadas
                         resumen_final.append(resultado)
-
 
 
                     if cuadro is not None:
@@ -681,8 +710,15 @@ def main(identificador, mostrar_frame, detener_evento, mostrar_resultado=None):
                         poner_estado(vista_congelada, "Resultado (mueve piezas para re-capturar)", (0, 255, 120))
                     )
 
-            
 
+        finalizado_correctamente = True
+
+    except Exception:
+        logger.exception(
+            "Error inesperado durante la ejecución del módulo de Identificación."
+        )
+        raise
+    
     finally:
 
         cap.release()
@@ -694,6 +730,16 @@ def main(identificador, mostrar_frame, detener_evento, mostrar_resultado=None):
         print(f"Escenas procesadas: {escenas_procesadas}")
         print(f"Referencias originales: {len(catalogo_original)}")
         print(f"Muestras guardadas para {REF_ACTUAL}: {len(catalogo_referencia)}")
+
+        if finalizado_correctamente:
+            logger.info("Módulo de Identificación finalizado correctamente.")
+        else:
+            logger.warning("Módulo de Identificación finalizado de forma inesperada.")
+
+
+        logger.info(f"Referencia procesada: {REF_ACTUAL}")
+        logger.info(f"Total de piezas identificadas: {len(resumen_final)}")
+    
 
         # Total acumulado de piezas identificadas
         total_piezas = len(resumen_final)

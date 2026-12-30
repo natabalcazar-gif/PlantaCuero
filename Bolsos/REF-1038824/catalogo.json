@@ -31,6 +31,70 @@
             "ancho": 108.11575012207031,
             "area": 46668.9,
             "vistas": 1
+        },
+        {
+            "ref": "REF-1038824",
+            "mascara": "Pieza-005.png",
+            "largo": 48.0,
+            "ancho": 40.0,
+            "area": 1182.5,
+            "vistas": 1
+        },
+        {
+            "ref": "REF-1038824",
+            "mascara": "Pieza-006.png",
+            "largo": 141.49998474121094,
+            "ancho": 44.499996185302734,
+            "area": 5001.75,
+            "vistas": 1
+        },
+        {
+            "ref": "REF-1038824",
+            "mascara": "Pieza-007.png",
+            "largo": 61.5,
+            "ancho": 17.0,
+            "area": 620.5,
+            "vistas": 1
+        },
+        {
+            "ref": "REF-1038824",
+            "mascara": "Pieza-008.png",
+            "largo": 388.218994140625,
+            "ancho": 32.89443511962891,
+            "area": 11349.2,
+            "vistas": 1
+        },
+        {
+            "ref": "REF-1038824",
+            "mascara": "Pieza-009.png",
+            "largo": 103.8,
+            "ancho": 35.8,
+            "area": 2603.8,
+            "vistas": 1
+        },
+        {
+            "ref": "REF-1038824",
+            "mascara": "Pieza-010.png",
+            "largo": 176.75,
+            "ancho": 27.25,
+            "area": 2647.75,
+            "vistas": 1
+        },
+        {
+            "ref": "REF-1038824",
+            "mascara": "Pieza-011.png",
+            "largo": 56.999996185302734,
+            "ancho": 48.499996185302734,
+            "area": 1539.75,
+            "vistas": 1
+        },
+        {
+            "ref": "REF-1038824",
+            "mascara": "Pieza-012.png",
+            "largo": 90.5,
+            "ancho": 89.0,
+            "area": 5822.0,
+            "vistas": 1
         }
     ]
 }

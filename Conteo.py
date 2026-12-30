@@ -42,6 +42,7 @@ from reconocer_piezas import (
 
 from auditar_separabilidad import forma_canonica, iou_fisico
 
+from logger_config import logger
 
 # ============================================================
 # CONFIGURACION
@@ -497,6 +498,8 @@ def mostrar_frame(frame, callback_video):
 
 def main(callback_resumen=None, callback_video=None, detener_evento=None):
 
+    logger.info("Inicio del módulo de Conteo.")
+
     print("=" * 60)
     print("RECONOCIMIENTO EN TIEMPO REAL - PLANTACUERO")
     print("=" * 60)
@@ -541,6 +544,7 @@ def main(callback_resumen=None, callback_video=None, detener_evento=None):
     )
 
     print("Modelo cargado correctamente.")
+    logger.info("Modelo SAM3 cargado correctamente.")
 
     # --------------------------------------------------------
     # Abrir cámara
@@ -552,7 +556,10 @@ def main(callback_resumen=None, callback_video=None, detener_evento=None):
     cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
     if not cap.isOpened():
+        logger.error(f"No se pudo abrir la cámara. Índice: {CAMARA}")
         raise RuntimeError("No se pudo abrir la cámara.")
+
+    logger.info("Cámara abierta correctamente.")
 
     ancho = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     alto = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
@@ -575,6 +582,8 @@ def main(callback_resumen=None, callback_video=None, detener_evento=None):
     # Conteo acumulado de todas las escenas procesadas
     conteo_acumulado = {}
     escenas_procesadas = 0
+
+    finalizado_correctamente = False
 
     try:
 
@@ -661,10 +670,22 @@ def main(callback_resumen=None, callback_video=None, detener_evento=None):
                         ),
                         callback_video
                     )
+        finalizado_correctamente = True
 
+    except Exception:
+        logger.exception(
+            "Error inesperado durante la ejecución del módulo de Conteo."
+        )
+        raise
+    
     finally:
 
         cap.release()
+
+        if finalizado_correctamente:
+            logger.info("Módulo de Conteo finalizado correctamente.")
+        else:
+            logger.warning("Módulo de Conteo finalizado de forma inesperada.")
 
 
         print("\n" + "=" * 60)
@@ -678,6 +699,14 @@ def main(callback_resumen=None, callback_video=None, detener_evento=None):
         print("-" * 40)
 
         total_piezas = sum(conteo_acumulado.values())
+
+        logger.info("Resumen final del módulo de Conteo:")
+
+        for ref, cantidad in sorted(conteo_acumulado.items()):
+            logger.info(f"{ref}: {cantidad}")
+
+        logger.info(f"Total de piezas contabilizadas: {total_piezas}")
+
 
         if conteo_acumulado:
             for ref, cantidad in sorted(conteo_acumulado.items()):
